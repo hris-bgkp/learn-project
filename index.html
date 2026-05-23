@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bagi Kopi ☕ — Life is Brew-tiful</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --espresso: #2C1A0E;
+      --roast:    #5C3317;
+      --caramel:  #C8874B;
+      --cream:    #F5E6D3;
+      --foam:     #FDF6EE;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--foam);
+      color: var(--espresso);
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      background: radial-gradient(ellipse at 60% 0%, #7B3F1A 0%, var(--espresso) 70%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .steam {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .steam span {
+      display: inline-block;
+      width: 8px;
+      height: 40px;
+      background: rgba(255,255,255,0.25);
+      border-radius: 999px;
+      animation: rise 2s ease-in-out infinite;
+    }
+    .steam span:nth-child(2) { animation-delay: 0.3s; height: 55px; }
+    .steam span:nth-child(3) { animation-delay: 0.6s; height: 35px; }
+
+    @keyframes rise {
+      0%   { transform: translateY(0) scaleX(1); opacity: 0.5; }
+      50%  { transform: translateY(-20px) scaleX(1.3); opacity: 0.9; }
+      100% { transform: translateY(-40px) scaleX(0.6); opacity: 0; }
+    }
+
+    .cup {
+      font-size: clamp(5rem, 15vw, 10rem);
+      line-height: 1;
+      filter: drop-shadow(0 8px 32px rgba(0,0,0,0.5));
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-12px); }
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 8vw, 5.5rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.1;
+      margin: 1.5rem 0 1rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--caramel);
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: rgba(255,255,255,0.75);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--caramel);
+      color: var(--espresso);
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.85rem 2.2rem;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(200, 135, 75, 0.4);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(200, 135, 75, 0.6);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(6px); }
+    }
+
+    /* ── MENU SECTION ── */
+    .section {
+      padding: 6rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--caramel);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      color: var(--espresso);
+      margin-bottom: 3rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 1.5rem;
+      padding: 2rem;
+      box-shadow: 0 2px 20px rgba(44,26,14,0.07);
+      transition: transform 0.25s, box-shadow 0.25s;
+      cursor: default;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(44,26,14,0.12);
+    }
+
+    .card-icon { font-size: 2.8rem; margin-bottom: 1rem; }
+
+    .card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      color: var(--espresso);
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #7a5c47;
+      line-height: 1.6;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 1rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      background: var(--cream);
+      color: var(--roast);
+    }
+
+    /* ── FACTS STRIP ── */
+    .facts-strip {
+      background: var(--espresso);
+      color: #fff;
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .facts-strip h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      margin-bottom: 3rem;
+      color: var(--cream);
+    }
+
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .fact { }
+    .fact-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--caramel);
+      line-height: 1;
+    }
+    .fact-desc {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.65);
+      margin-top: 0.4rem;
+    }
+
+    /* ── QUIZ ── */
+    .quiz-wrap {
+      background: var(--cream);
+      padding: 6rem 2rem;
+      text-align: center;
+    }
+
+    .quiz-box {
+      max-width: 600px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 2rem;
+      padding: 3rem 2.5rem;
+      box-shadow: 0 4px 40px rgba(44,26,14,0.09);
+    }
+
+    .quiz-box h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .quiz-box .sub { color: #9a7a65; font-size: 0.95rem; margin-bottom: 2rem; }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .quiz-btn {
+      background: var(--cream);
+      border: 2px solid transparent;
+      border-radius: 1rem;
+      padding: 0.9rem 1rem;
+      font-size: 0.95rem;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--espresso);
+      font-weight: 500;
+    }
+
+    .quiz-btn:hover { border-color: var(--caramel); background: #fff; }
+    .quiz-btn.selected { border-color: var(--caramel); background: var(--caramel); color: #fff; }
+
+    #quiz-result {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--roast);
+      min-height: 1.5rem;
+      transition: opacity 0.3s;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--espresso);
+      color: rgba(255,255,255,0.45);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.85rem;
+    }
+
+    footer strong { color: var(--caramel); }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="steam">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="cup">☕</div>
+    <h1>Life is <em>Brew-tiful</em></h1>
+    <p>Every cup tells a story. From the volcanic slopes of Ethiopia to your morning mug — coffee is the world's greatest adventure in a small vessel.</p>
+    <a href="#menu" class="btn">Explore the Menu</a>
+    <div class="scroll-hint">↓ scroll down ↓</div>
+  </section>
+
+  <!-- MENU -->
+  <section class="section" id="menu">
+    <div class="section-label">Our Signatures</div>
+    <h2 class="section-title">Pick Your Poison ☠️</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">🖤</div>
+        <h3>The Black Hole</h3>
+        <p>Triple-shot espresso so dark it bends light. Recommended only for those who have given up sleeping entirely.</p>
+        <span class="badge">⚡ Maximum Power</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌅</div>
+        <h3>Golden Hour Latte</h3>
+        <p>Oat milk, a shot of espresso, and a drizzle of salted caramel. The drink that makes mornings worth waking up for.</p>
+        <span class="badge">🧡 Fan Favourite</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">🧊</div>
+        <h3>Midnight Cold Brew</h3>
+        <p>Steeped for 20 hours in pure darkness. Silky, bold, and complex — like a good mystery novel you can drink.</p>
+        <span class="badge">🌙 Night Owl Pick</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌿</div>
+        <h3>Matcha Traitor</h3>
+        <p>Half matcha, half espresso, fully controversial. Coffee purists will be offended. Everyone else will be obsessed.</p>
+        <span class="badge">🔥 Divisive</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">🍫</div>
+        <h3>The Mocha Plot Twist</h3>
+        <p>Dark chocolate + espresso + steamed milk. This is technically dessert disguised as a morning drink. We see no problem.</p>
+        <span class="badge">🍰 Dessert Vibes</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏔️</div>
+        <h3>Mountaintop Macchiato</h3>
+        <p>A tiny, proud espresso with just a whisper of foam. Simple. Perfect. For those who know they know.</p>
+        <span class="badge">🎯 Purist Choice</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACTS -->
+  <div class="facts-strip">
+    <h2>Coffee By The Numbers</h2>
+    <div class="facts-grid">
+      <div class="fact">
+        <div class="fact-num">2.25B</div>
+        <div class="fact-desc">cups consumed worldwide every day</div>
+      </div>
+      <div class="fact">
+        <div class="fact-num">70+</div>
+        <div class="fact-desc">countries that grow coffee</div>
+      </div>
+      <div class="fact">
+        <div class="fact-num">800+</div>
+        <div class="fact-desc">flavour compounds in a single cup</div>
+      </div>
+      <div class="fact">
+        <div class="fact-num">#2</div>
+        <div class="fact-desc">most traded commodity on Earth</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="quiz-wrap" id="quiz">
+    <div class="quiz-box">
+      <h2>What's Your Coffee Personality?</h2>
+      <p class="sub">Answer one question. We'll judge you.</p>
+      <p style="font-weight:600; margin-bottom:1.2rem; color: var(--espresso)">It's Monday 7am. You feel…</p>
+      <div class="quiz-options">
+        <button class="quiz-btn" onclick="reveal(this, '☠️ You need The Black Hole. Immediately.')">Like I never slept</button>
+        <button class="quiz-btn" onclick="reveal(this, '🌅 Golden Hour Latte. Treat yourself.')">Cautiously optimistic</button>
+        <button class="quiz-btn" onclick="reveal(this, '🧊 Midnight Cold Brew. Stay cool.')">Already stressed</button>
+        <button class="quiz-btn" onclick="reveal(this, '🍫 Mocha Plot Twist. You deserve it.')">Ready to conquer</button>
+      </div>
+      <div id="quiz-result"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Made with ☕ and love &nbsp;·&nbsp; <strong>Bagi Kopi</strong> &nbsp;·&nbsp; Deployed on Vercel</p>
+  </footer>
+
+  <script>
+    function reveal(btn, msg) {
+      document.querySelectorAll('.quiz-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      const res = document.getElementById('quiz-result');
+      res.style.opacity = 0;
+      setTimeout(() => {
+        res.textContent = msg;
+        res.style.opacity = 1;
+      }, 200);
+    }
+  </script>
+
+</body>
+</html>
